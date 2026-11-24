@@ -7358,6 +7358,8 @@ export function LevadaCopilotDrawer({
   const [attachError, setAttachError] = useState<string | null>(null);
   const [compressingAttach, setCompressingAttach] = useState(false);
   const [dragOverComposer, setDragOverComposer] = useState(false);
+  /** Android/PWA: клавіатура поверх layout — піднімаємо композер на цей inset. */
+  const [keyboardInset, setKeyboardInset] = useState(0);
   /** Файли накладної/акта після відправки в чат — щоб прикріпити при оприбуткуванні */
   const [lastInvoiceFiles, setLastInvoiceFiles] = useState<File[]>([]);
   const lastInvoiceFilesRef = useRef<File[]>([]);
@@ -7382,9 +7384,13 @@ export function LevadaCopilotDrawer({
       (Number.parseFloat(styles.paddingBottom) || 0);
     const minH = lineHeight + padY;
     // ~10 рядків або 40% екрана — далі скрол зверху, як у Gemini
+    const visibleH =
+      window.visualViewport?.height && window.visualViewport.height > 0
+        ? window.visualViewport.height
+        : window.innerHeight;
     const maxH = Math.min(
       lineHeight * 10 + padY,
-      Math.round(window.innerHeight * 0.4)
+      Math.round(visibleH * 0.4)
     );
     const next = Math.min(Math.max(el.scrollHeight, minH), maxH);
     el.style.height = `${next}px`;
@@ -7393,7 +7399,40 @@ export function LevadaCopilotDrawer({
 
   useEffect(() => {
     resizeComposerTextarea();
-  }, [input, effectiveOpen, fullscreen]);
+  }, [input, effectiveOpen, fullscreen, keyboardInset]);
+
+  // Android Chrome/PWA: visualViewport — підняти поле над клавіатурою.
+  // При resizes-content inset≈0 (немає подвійного зсуву); при overlays — >0.
+  useEffect(() => {
+    if (!effectiveOpen) {
+      setKeyboardInset(0);
+      return;
+    }
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    const update = () => {
+      const inset = Math.max(
+        0,
+        Math.round(window.innerHeight - vv.height - vv.offsetTop)
+      );
+      setKeyboardInset((prev) => (prev === inset ? prev : inset));
+      // Не даємо браузеру «проскролити» всю сторінку під клавіатуру.
+      if (vv.offsetTop > 0 && window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [effectiveOpen]);
 
   useEffect(() => {
     return () => {
@@ -8665,6 +8704,19 @@ export function LevadaCopilotDrawer({
               isMobile ? "rounded-t-3xl border-t" : "rounded-2xl border"
             )
       )}
+      style={
+        keyboardInset > 0
+          ? fullscreen
+            ? {
+                height: `calc(100dvh - ${keyboardInset}px)`,
+                transition: "height 80ms linear",
+              }
+            : {
+                paddingBottom: keyboardInset,
+                transition: "padding-bottom 80ms linear",
+              }
+          : undefined
+      }
     >
       {showBoot ? <LevadiusBootOverlay /> : null}
 
@@ -9009,6 +9061,24 @@ export function LevadaCopilotDrawer({
               requestAnimationFrame(resizeComposerTextarea);
             }}
             onInput={resizeComposerTextarea}
+            onFocus={() => {
+              // Android: після відкриття клавіатури тримаємо поле в зоні visualViewport.
+              window.setTimeout(() => {
+                textareaRef.current?.scrollIntoView({
+                  block: "nearest",
+                  inline: "nearest",
+                });
+                const vv = window.visualViewport;
+                if (vv) {
+                  const inset = Math.max(
+                    0,
+                    Math.round(window.innerHeight - vv.height - vv.offsetTop)
+                  );
+                  setKeyboardInset((prev) => (prev === inset ? prev : inset));
+                }
+                window.scrollTo(0, 0);
+              }, 50);
+            }}
             onPaste={(event) => {
               onComposerPaste(event);
               requestAnimationFrame(resizeComposerTextarea);
@@ -9020,6 +9090,9 @@ export function LevadaCopilotDrawer({
               }
             }}
             rows={1}
+            enterKeyHint="send"
+            autoComplete="off"
+            autoCorrect="on"
             placeholder={dragOverComposer ? "Кидай файли…" : "Питай LEVADIUS…"}
             className="max-h-[min(40dvh,15rem)] min-h-11 min-w-0 flex-1 resize-none overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-sm leading-6 text-zinc-50 outline-none placeholder:truncate placeholder:text-zinc-500 focus:border-emerald-500/40 focus:ring-2 focus:ring-emerald-500/15"
           />

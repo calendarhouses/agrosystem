@@ -35,7 +35,9 @@ export const viewport: Viewport = {
   userScalable: false,
   viewportFit: "cover",
   themeColor: "#09090b",
-  interactiveWidget: "overlays-content",
+  // Android: клавіатура стискає layout, щоб поле вводу не ховалось під нею.
+  // Fallback у LevadaCopilotDrawer через visualViewport.
+  interactiveWidget: "resizes-content",
 };
 
 export default function CopilotPwaLayout({
@@ -44,7 +46,7 @@ export default function CopilotPwaLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="h-[100dvh] min-h-[100dvh] min-h-[-webkit-fill-available] overflow-hidden bg-zinc-950 text-zinc-50">
+    <div className="h-[100dvh] max-h-[100dvh] min-h-0 overflow-hidden overscroll-none bg-zinc-950 text-zinc-50">
       {children}
     </div>
   );
