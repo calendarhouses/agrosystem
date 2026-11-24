@@ -161,16 +161,21 @@ body {
   --map-float-bottom: calc(
     var(--bottom-nav-content) + var(--fields-peek-height) + 1rem
   );
-  --app-height: 100dvh;
+  --app-height: var(--vv-height, 100dvh);
   --vv-height: 100dvh;
   --app-vv-offset-top: 0px;
+  /* Android keyboard overlay fallback (див. KeyboardInsets / layout script) */
+  --keyboard-inset: 0px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   /* Chrome під status bar; на мобілці з LEVADIUS-баром стає 0 (бар уже з’їв safe-area) */
   --app-top-inset: var(--safe-top);
   --levadius-mobile-bar: 0px;
   --app-bottom-inset: 0px;
-  --app-sheet-max: min(88dvh, calc(100dvh - var(--app-bottom-inset) - 0.5rem));
+  --app-sheet-max: min(
+    88dvh,
+    calc(var(--vv-height, 100dvh) - var(--app-bottom-inset) - var(--keyboard-inset, 0px) - 0.5rem)
+  );
 
   --background: #f4f4f5;
   --foreground: #18181b;
@@ -213,9 +218,8 @@ body {
   }
   html {
     height: 100%;
-    height: 100dvh;
-    min-height: 100dvh;
-    min-height: -webkit-fill-available;
+    height: var(--vv-height, 100dvh);
+    min-height: var(--vv-height, 100dvh);
     overflow: hidden;
     overscroll-behavior: none;
     overscroll-behavior-x: none;
@@ -229,9 +233,8 @@ body {
   }
   body {
     height: 100%;
-    height: 100dvh;
-    min-height: 100dvh;
-    min-height: -webkit-fill-available;
+    height: var(--vv-height, 100dvh);
+    min-height: var(--vv-height, 100dvh);
     margin: 0;
     overflow: hidden;
     overscroll-behavior: none;
@@ -246,6 +249,9 @@ body {
   }
 
   #app-root {
+    height: var(--vv-height, 100dvh);
+    max-height: var(--vv-height, 100dvh);
+    min-height: 0;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;

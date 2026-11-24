@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { KeyboardInsets } from "@/components/pwa/keyboard-insets";
 import { PwaBootstrap } from "@/components/pwa/pwa-bootstrap";
 import "./globals.css";
 
@@ -54,7 +55,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  interactiveWidget: "overlays-content",
+  // Android: клавіатура стискає layout; KeyboardInsets — fallback через visualViewport.
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(max-width: 767px)", color: "#18181b" },
     { color: "#276749" },
@@ -63,6 +65,9 @@ export const viewport: Viewport = {
 
 /** Inline: шлях → auth vs app. Має бути ДО CSS, інакше логін на мить/назавжди чорний. */
 const BOOT_PATH_SCRIPT = `(function(){var p=location.pathname;var shellOff=p==='/login'||p==='/install'||p==='/copilot'||p.indexOf('/copilot/')===0;var light=p==='/login'||p==='/install';var levadius=p==='/copilot'||p.indexOf('/copilot/')===0;document.documentElement.dataset.appNav=shellOff?'0':'1';if(light){document.documentElement.dataset.authLight='1';}else{delete document.documentElement.dataset.authLight;}if(levadius){document.documentElement.dataset.levadiusBooting='1';}else{delete document.documentElement.dataset.levadiusBooting;delete document.documentElement.dataset.levadiusBootUi;}if(shellOff){delete document.documentElement.dataset.booting;delete document.documentElement.dataset.appReady;}else{document.documentElement.dataset.booting='1';}})();`;
+
+/** До гідрації: visualViewport → CSS vars, щоб логін/форми не ховались під клавіатурою. */
+const KEYBOARD_INSETS_SCRIPT = `(function(){var r=document.documentElement;function sync(){var vv=window.visualViewport;if(!vv){r.style.setProperty('--vv-height',window.innerHeight+'px');r.style.setProperty('--app-vv-offset-top','0px');r.style.setProperty('--keyboard-inset','0px');r.dataset.keyboardOpen='0';return;}var h=Math.max(0,Math.round(vv.height));var t=Math.max(0,Math.round(vv.offsetTop));var inset=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));r.style.setProperty('--vv-height',h+'px');r.style.setProperty('--app-vv-offset-top',t+'px');r.style.setProperty('--keyboard-inset',inset+'px');r.dataset.keyboardOpen=(inset>24||t>0)?'1':'0';if(window.scrollY||window.scrollX)window.scrollTo(0,0);}sync();var vv=window.visualViewport;if(vv){vv.addEventListener('resize',sync);vv.addEventListener('scroll',sync);}window.addEventListener('resize',sync);})();`;
 
 export default function RootLayout({
   children,
@@ -79,6 +84,7 @@ export default function RootLayout({
         {/* Inline script лишаємо: data-* до першого paint. CSS — у globals.css
             (inline <style> у head давав hydration mismatch у Next 16 / Turbopack). */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_PATH_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: KEYBOARD_INSETS_SCRIPT }} />
       </head>
       <body className="overflow-hidden font-sans text-zinc-900">
         {/* Видимий лише при data-booting=1 — ніколи не накриває /login.
@@ -90,7 +96,8 @@ export default function RootLayout({
         {/* /copilot: тримає #09090b до React LevadiusBootOverlay (без сірого спалаху). */}
         <div id="levadius-boot-splash" aria-hidden="true" />
         <PwaBootstrap />
-        <div id="app-root" className="h-dvh min-h-0 overflow-hidden">
+        <KeyboardInsets />
+        <div id="app-root" className="min-h-0 overflow-hidden">
           <AppShell>{children}</AppShell>
         </div>
         <Toaster

@@ -108,7 +108,7 @@ function SelectContent({
           : "max-h-[min(var(--available-height,60dvh),24rem)] overflow-hidden",
         className,
         useSheet &&
-          "fixed inset-x-0 bottom-[var(--app-bottom-inset)] top-auto max-h-[var(--app-sheet-max)] w-full min-w-0 origin-bottom overflow-hidden rounded-t-3xl rounded-b-none pb-[max(0.5rem,var(--safe-bottom))] shadow-2xl ring-0 data-open:zoom-in-100",
+          "fixed inset-x-0 bottom-[calc(var(--app-bottom-inset)+var(--keyboard-inset,0px))] top-auto max-h-[var(--app-sheet-max)] w-full min-w-0 origin-bottom overflow-hidden rounded-t-3xl rounded-b-none pb-[max(0.5rem,var(--safe-bottom))] shadow-2xl ring-0 data-open:zoom-in-100",
         useSheet ? MOBILE_OVERLAY_Z : portalZ
       )}
       {...props}
@@ -160,7 +160,7 @@ function SelectContent({
         <SelectPrimitive.Backdrop
           ref={backdropRef}
           className={cn(
-            "fixed top-0 right-0 bottom-[var(--app-bottom-inset)] left-0 bg-black/70 supports-backdrop-filter:backdrop-blur-[3px]",
+            "fixed top-0 right-0 bottom-[calc(var(--app-bottom-inset)+var(--keyboard-inset,0px))] left-0 bg-black/70 supports-backdrop-filter:backdrop-blur-[3px]",
             MOBILE_OVERLAY_Z
           )}
         />

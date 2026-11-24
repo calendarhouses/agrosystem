@@ -140,7 +140,7 @@ export function FuelPanelShell({
         ? createPortal(
             <div
               aria-hidden
-              className="fixed top-0 right-0 bottom-[var(--app-bottom-inset)] left-0 z-[149] bg-black/70 supports-backdrop-filter:backdrop-blur-[3px]"
+              className="fixed top-0 right-0 bottom-[calc(var(--app-bottom-inset)+var(--keyboard-inset,0px))] left-0 z-[149] bg-black/70 supports-backdrop-filter:backdrop-blur-[3px]"
               onClick={() => onOpenChange(false)}
             />,
             document.body
