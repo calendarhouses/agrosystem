@@ -105,7 +105,7 @@ const accentGlow: Record<OperationsSheetAccent, string> = {
 };
 
 export const OPS_MOBILE_DRAWER_SIZE =
-  "h-[calc(88dvh-var(--app-bottom-inset))] max-h-[calc(88dvh-var(--app-bottom-inset))]";
+  "h-[calc(var(--vvh,88dvh)-var(--app-bottom-inset))] max-h-[calc(var(--vvh,88dvh)-var(--app-bottom-inset))]";
 
 /** Права панель хронології / операцій на ПК */
 export const opsSheetContentClass = cn(
@@ -120,7 +120,7 @@ export const opsSheetContentClass = cn(
 );
 
 export const opsSheetBodyClass = cn(
-  "min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain touch-pan-y",
+  "sheet-scroll-body min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain touch-pan-y",
   "px-4 py-4 pb-[max(2.5rem,calc(1.25rem+var(--safe-bottom)))] md:px-5"
 );
 
@@ -501,6 +501,7 @@ export function OperationsSheetHeader({
             </h2>
             {description ? (
               <p
+                data-sheet-chrome-secondary
                 className={cn(
                   "mt-1 text-[13px] leading-snug",
                   light ? "text-zinc-500" : "text-zinc-400"
@@ -509,7 +510,11 @@ export function OperationsSheetHeader({
                 {description}
               </p>
             ) : null}
-            {meta ? <div className="mt-2.5">{meta}</div> : null}
+            {meta ? (
+              <div data-sheet-chrome-secondary className="mt-2.5">
+                {meta}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

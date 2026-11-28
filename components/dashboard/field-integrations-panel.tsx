@@ -407,7 +407,7 @@ export function FieldIntegrationsPanel({
       </div>
 
       <Dialog open={linkOpen} onOpenChange={setLinkOpen}>
-        <DialogContent className="max-h-[85vh] overflow-hidden border-[#E5DFD3] bg-[#F4F1EA] sm:max-w-md">
+        <DialogContent className="max-h-[min(85dvh,var(--vvh))] overflow-hidden border-[#E5DFD3] bg-[#F4F1EA] sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-zinc-900">
               Привʼязати до геозони Wialon

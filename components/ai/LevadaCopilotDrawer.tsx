@@ -8663,7 +8663,7 @@ export function LevadaCopilotDrawer({
       className={cn(
         "relative flex min-h-0 flex-col overflow-hidden bg-zinc-950 text-zinc-50",
         fullscreen
-          ? "h-[var(--vv-height,100dvh)] w-full border-0"
+          ? "h-[var(--vvh,100dvh)] w-full border-0"
           : cn(
               "h-full border-white/10 bg-zinc-950/90 shadow-2xl backdrop-blur-xl",
               isMobile ? "rounded-t-3xl border-t" : "rounded-2xl border"
@@ -9028,7 +9028,7 @@ export function LevadaCopilotDrawer({
             autoComplete="off"
             autoCorrect="on"
             placeholder={dragOverComposer ? "Кидай файли…" : "Питай LEVADIUS…"}
-            className="max-h-[min(40dvh,15rem)] min-h-11 min-w-0 flex-1 resize-none overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-sm leading-6 text-zinc-50 outline-none placeholder:truncate placeholder:text-zinc-500 focus:border-emerald-500/40 focus:ring-2 focus:ring-emerald-500/15"
+            className="max-h-[min(40dvh,15rem)] min-h-11 min-w-0 flex-1 resize-none overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-base leading-6 text-zinc-50 outline-none placeholder:truncate placeholder:text-zinc-500 focus:border-emerald-500/40 focus:ring-2 focus:ring-emerald-500/15 md:text-sm"
           />
           <VoiceInputButton
             disabled={busy || compressingAttach}
@@ -9140,7 +9140,7 @@ export function LevadaCopilotFullscreen(): ReactNode {
   // Без Suspense-fallback: remount знімав overlay на 1 кадр → сірий/білий спалах.
   // activeFieldId через useSearchParams у drawer; /copilot і так dynamic (auth).
   return (
-    <div className="relative flex h-[var(--vv-height,100dvh)] w-full overflow-hidden bg-zinc-950">
+    <div className="relative flex h-[var(--vvh,100dvh)] w-full overflow-hidden bg-zinc-950">
       <LevadaCopilotDrawer
         open
         onOpenChange={() => {}}

@@ -161,11 +161,13 @@ body {
   --map-float-bottom: calc(
     var(--bottom-nav-content) + var(--fields-peek-height) + 1rem
   );
-  --app-height: var(--vv-height, 100dvh);
-  --vv-height: 100dvh;
+  --app-height: var(--vvh, var(--vv-height, 100dvh));
+  --vvh: 100dvh;
+  --vv-height: var(--vvh);
   --app-vv-offset-top: 0px;
-  /* Android keyboard overlay fallback (див. KeyboardInsets / layout script) */
-  --keyboard-inset: 0px;
+  /* Android keyboard (MobileKeyboardGuard / KeyboardInsets) */
+  --kb-height: 0px;
+  --keyboard-inset: var(--kb-height);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   /* Chrome під status bar; на мобілці з LEVADIUS-баром стає 0 (бар уже з’їв safe-area) */
@@ -174,7 +176,7 @@ body {
   --app-bottom-inset: 0px;
   --app-sheet-max: min(
     88dvh,
-    calc(var(--vv-height, 100dvh) - var(--app-bottom-inset) - var(--keyboard-inset, 0px) - 0.5rem)
+    calc(var(--vvh, 100dvh) - var(--app-bottom-inset) - 0.5rem)
   );
 
   --background: #f4f4f5;
@@ -218,8 +220,8 @@ body {
   }
   html {
     height: 100%;
-    height: var(--vv-height, 100dvh);
-    min-height: var(--vv-height, 100dvh);
+    height: var(--vvh, 100dvh);
+    min-height: var(--vvh, 100dvh);
     overflow: hidden;
     overscroll-behavior: none;
     overscroll-behavior-x: none;
@@ -233,8 +235,8 @@ body {
   }
   body {
     height: 100%;
-    height: var(--vv-height, 100dvh);
-    min-height: var(--vv-height, 100dvh);
+    height: var(--vvh, 100dvh);
+    min-height: var(--vvh, 100dvh);
     margin: 0;
     overflow: hidden;
     overscroll-behavior: none;
@@ -249,8 +251,8 @@ body {
   }
 
   #app-root {
-    height: var(--vv-height, 100dvh);
-    max-height: var(--vv-height, 100dvh);
+    height: var(--vvh, 100dvh);
+    max-height: var(--vvh, 100dvh);
     min-height: 0;
     -webkit-user-select: none;
     user-select: none;
@@ -340,6 +342,68 @@ html[data-app-nav="1"][data-app-ready="1"][data-levadius-bar="1"] #app-root {
 
   html[data-levadius-bar="1"] {
     --app-top-inset: var(--safe-top);
+  }
+}
+
+/*
+ * Android / mobile keyboard open:
+ * 1) ховаємо bottom-nav (повертаємо ~60–80px над клавіатурою)
+ * 2) шторки/модалки розгортаються на всю --vvh без «дірки» зверху
+ * 3) скрол-форми отримують scroll-padding, щоб останнє поле піднімалось
+ */
+@media (max-width: 767px) {
+  html[data-keyboard-open="true"],
+  html[data-keyboard-open="1"] {
+    --app-bottom-inset: 0px;
+    --bottom-nav-height: 0px;
+    --app-sheet-max: var(--vvh, 100dvh);
+  }
+
+  html[data-keyboard-open="true"] [data-bottom-nav],
+  html[data-keyboard-open="1"] [data-bottom-nav] {
+    transform: translateY(110%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+
+  html[data-keyboard-open="true"] [data-slot="drawer-content"],
+  html[data-keyboard-open="1"] [data-slot="drawer-content"],
+  html[data-keyboard-open="true"] [data-slot="sheet-content"][data-side="bottom"],
+  html[data-keyboard-open="1"] [data-slot="sheet-content"][data-side="bottom"],
+  html[data-keyboard-open="true"] [data-slot="dialog-content"]:not([data-presentation="center"]),
+  html[data-keyboard-open="1"] [data-slot="dialog-content"]:not([data-presentation="center"]) {
+    height: var(--vvh, 100dvh) !important;
+    max-height: var(--vvh, 100dvh) !important;
+    bottom: 0 !important;
+    top: auto !important;
+    border-top-left-radius: 0.75rem !important;
+    border-top-right-radius: 0.75rem !important;
+  }
+
+  html[data-keyboard-open="true"] [data-sheet-chrome-secondary],
+  html[data-keyboard-open="1"] [data-sheet-chrome-secondary] {
+    display: none !important;
+  }
+
+  html[data-keyboard-open="true"] [data-sheet-scroll],
+  html[data-keyboard-open="1"] [data-sheet-scroll],
+  html[data-keyboard-open="true"] .sheet-scroll-body,
+  html[data-keyboard-open="1"] .sheet-scroll-body {
+    scroll-padding-bottom: 96px;
+    padding-bottom: max(6rem, calc(1.5rem + var(--safe-bottom))) !important;
+  }
+
+  .sheet-scroll-body {
+    scroll-padding-bottom: 96px;
+  }
+
+  /* Локальні fixed-плашки над nav (FAB / toast dock) — не крадуть місце над KB */
+  html[data-keyboard-open="true"] [data-hide-on-keyboard],
+  html[data-keyboard-open="1"] [data-hide-on-keyboard] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
   }
 }
 

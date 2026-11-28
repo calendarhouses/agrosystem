@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
 
 /** Єдина висота мобільних шторок полів (список / деталі / наряд / списання) */
 export const FIELDS_MOBILE_DRAWER_SIZE =
-  "h-[calc(94dvh-var(--app-bottom-inset))] max-h-[calc(94dvh-var(--app-bottom-inset))]";
+  "h-[calc(var(--vvh,94dvh)-var(--app-bottom-inset))] max-h-[calc(var(--vvh,94dvh)-var(--app-bottom-inset))]";
 export const FIELDS_DRAWER_PEEK = "4.75rem";
 export const FIELDS_DRAWER_FULL = 0.88;
 const PEEK_SWIPE_UP_PX = 36;
@@ -617,6 +617,7 @@ export function FieldsGlassPanel({
               type="button"
               aria-label="Показати список полів"
               onClick={() => onMobileDrawerVisibleChange?.(true)}
+              data-hide-on-keyboard
               className="pointer-events-auto fixed inset-x-4 z-[140] flex items-center gap-3 rounded-2xl border border-[#E5DFD3]/90 bg-[#F4F1EA]/95 py-3 pr-14 pl-4 shadow-lg backdrop-blur-xl touch-manipulation bottom-[calc(var(--app-bottom-inset)+0.5rem)]"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#276749] text-white shadow-sm shadow-[#276749]/25">

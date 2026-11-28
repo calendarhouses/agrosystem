@@ -2707,6 +2707,7 @@ export function AccountantHubView({
 
       {/* Compact centered dock — only when selection > 0 */}
       <div
+        data-hide-on-keyboard
         className={cn(
           "pointer-events-none fixed z-40 flex justify-center px-3 transition-all duration-300",
           isMobile

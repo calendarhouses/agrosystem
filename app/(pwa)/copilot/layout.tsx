@@ -46,7 +46,7 @@ export default function CopilotPwaLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="h-[var(--vv-height,100dvh)] max-h-[var(--vv-height,100dvh)] min-h-0 overflow-hidden overscroll-none bg-zinc-950 text-zinc-50">
+    <div className="h-[var(--vvh,100dvh)] max-h-[var(--vvh,100dvh)] min-h-0 overflow-hidden overscroll-none bg-zinc-950 text-zinc-50">
       {children}
     </div>
   );

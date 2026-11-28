@@ -44,7 +44,7 @@ const accentGlow: Record<FuelSheetAccent, string> = {
 };
 
 export const FUEL_MOBILE_DRAWER_SIZE =
-  "h-[calc(88dvh-var(--app-bottom-inset))] max-h-[calc(88dvh-var(--app-bottom-inset))]";
+  "h-[calc(var(--vvh,88dvh)-var(--app-bottom-inset))] max-h-[calc(var(--vvh,88dvh)-var(--app-bottom-inset))]";
 
 /** Оболонка SheetContent — єдиний «пуш» стиль для /fuel (ПК) */
 export const fuelSheetContentClass = cn(
@@ -61,7 +61,7 @@ export const fuelSheetContentClass = cn(
 );
 
 export const fuelSheetBodyClass = cn(
-  "flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain",
+  "sheet-scroll-body flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain",
   "touch-pan-y px-5 py-5",
   "pb-[max(2.75rem,calc(1.5rem+var(--safe-bottom)))] sm:px-6"
 );
@@ -257,11 +257,18 @@ export function FuelSheetHeader({
               {title}
             </h2>
             {description ? (
-              <p className="mt-1 text-[13px] leading-snug text-zinc-500">
+              <p
+                data-sheet-chrome-secondary
+                className="mt-1 text-[13px] leading-snug text-zinc-500"
+              >
                 {description}
               </p>
             ) : null}
-            {meta ? <div className="mt-2.5">{meta}</div> : null}
+            {meta ? (
+              <div data-sheet-chrome-secondary className="mt-2.5">
+                {meta}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

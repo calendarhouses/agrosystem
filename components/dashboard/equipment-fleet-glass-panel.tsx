@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 
 /** Висота мобільної шторки флоту (над нижнім меню) */
 export const EQUIPMENT_MOBILE_DRAWER_SIZE =
-  "h-[calc(88dvh-var(--app-bottom-inset))] max-h-[calc(88dvh-var(--app-bottom-inset))]";
+  "h-[calc(var(--vvh,88dvh)-var(--app-bottom-inset))] max-h-[calc(var(--vvh,88dvh)-var(--app-bottom-inset))]";
 
 const PEEK_SWIPE_UP_PX = 36;
 

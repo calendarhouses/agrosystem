@@ -80,7 +80,10 @@ function PopoverContent({
             showHandle={false}
             onSwipeDown={() => closeRef.current?.click()}
           >
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-none p-4 pr-12 pt-2">
+            <div
+              className="sheet-scroll-body min-h-0 flex-1 overflow-y-auto overscroll-none p-4 pr-12 pt-2"
+              data-sheet-scroll="true"
+            >
               {children}
             </div>
           </SwipeableSheet>

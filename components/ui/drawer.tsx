@@ -67,6 +67,8 @@ function Drawer({
   shouldScaleBackground = false,
   handleOnly = false,
   noBodyStyles = true,
+  // Власний MobileKeyboardGuard + scrollIntoView; Vaul iOS-reposition конфліктує з Android.
+  repositionInputs = false,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return (
@@ -75,6 +77,7 @@ function Drawer({
       shouldScaleBackground={shouldScaleBackground}
       handleOnly={handleOnly}
       noBodyStyles={noBodyStyles}
+      repositionInputs={repositionInputs}
       {...props}
     />
   )
@@ -149,7 +152,7 @@ function DrawerContent({
         <DrawerPrimitive.Content
           data-slot="drawer-content"
           className={cn(
-            "fixed inset-x-0 bottom-[calc(var(--app-bottom-inset)+var(--keyboard-inset,0px))] z-[260] flex max-h-[var(--app-sheet-max)] flex-col overflow-hidden rounded-t-[1.75rem] border border-[#E5DFD3]/80 bg-[#F4F1EA] outline-none",
+            "fixed inset-x-0 bottom-[calc(var(--app-bottom-inset)+var(--kb-height,var(--keyboard-inset,0px)))] z-[260] flex max-h-[var(--app-sheet-max)] flex-col overflow-hidden rounded-t-[1.75rem] border border-[#E5DFD3]/80 bg-[#F4F1EA] outline-none",
             "pb-3",
             "data-[state=closed]:pointer-events-none data-[state=open]:pointer-events-auto",
             className

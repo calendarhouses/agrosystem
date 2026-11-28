@@ -416,7 +416,7 @@ export function FieldsMapChrome({ align = "end" }: FieldsMapChromeProps) {
             >
               <DrawerContent
                 overlayClassName="bg-black/70"
-                className="max-h-[calc(92dvh-var(--app-bottom-inset))] gap-0 border-[#E5DFD3]/90 bg-[#F4F1EA] pb-3 [&_[data-slot=drawer-close]]:top-10"
+                className="max-h-[calc(var(--vvh,92dvh)-var(--app-bottom-inset))] gap-0 border-[#E5DFD3]/90 bg-[#F4F1EA] pb-3 [&_[data-slot=drawer-close]]:top-10"
               >
                 <DrawerTitle className="sr-only">Локація погоди</DrawerTitle>
                 <div className="relative shrink-0 overflow-hidden border-b border-[#E5DFD3]/80 bg-[#F4F1EA]">
@@ -428,13 +428,17 @@ export function FieldsMapChrome({ align = "end" }: FieldsMapChromeProps) {
                       </span>
                       Локація погоди
                     </DrawerTitle>
-                    <p className="pl-10 text-[12px] leading-snug text-zinc-500">
+                    <p
+                      data-sheet-chrome-secondary
+                      className="pl-10 text-[12px] leading-snug text-zinc-500"
+                    >
                       Джерело прогнозу для карти та полів
                     </p>
                   </DrawerHeader>
                 </div>
                 <div
-                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4"
+                  className="sheet-scroll-body min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4"
+                  data-sheet-scroll="true"
                   data-allow-pan="true"
                   data-vaul-no-drag=""
                 >
