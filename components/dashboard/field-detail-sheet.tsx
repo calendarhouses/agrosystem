@@ -1126,7 +1126,10 @@ function PlanWorkPanel({
 
   return (
     <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div
+        className="sheet-scroll-body min-h-0 flex-1 overflow-y-auto"
+        data-sheet-scroll="true"
+      >
         <div className="relative shrink-0 border-b border-[#E5DFD3]/70 bg-[#F4F1EA] px-4 py-4 md:px-6 md:py-5">
           <button
             type="button"
@@ -2205,9 +2208,10 @@ export function FieldDetailSheet({
 
                 <div
                   className={cn(
-                    "min-h-0 flex-1 overflow-y-auto overscroll-contain",
+                    "sheet-scroll-body min-h-0 flex-1 overflow-y-auto overscroll-contain",
                     embeddedInMobileDrawer && "touch-pan-y"
                   )}
+                  data-sheet-scroll="true"
                   data-vaul-no-drag=""
                   data-allow-pan="true"
                 >

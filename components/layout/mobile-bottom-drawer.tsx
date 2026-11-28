@@ -91,6 +91,7 @@ export function MobileBottomDrawer({
               initial={{ y: "100%" }}
               animate={{ y: 0, transition: SHEET_SPRING }}
               exit={{ y: "100%", transition: SHEET_CLOSE_EASE }}
+              data-keyboard-panel
               className={cn(
                 "pointer-events-auto absolute inset-x-0 bottom-0 flex max-h-[min(var(--vvh,88dvh),calc(var(--vvh,100dvh)-var(--app-bottom-inset)))] flex-col overflow-hidden rounded-t-3xl border border-b-0 border-zinc-800 bg-zinc-950 shadow-[0_-24px_64px_-12px_rgba(0,0,0,0.65)]",
                 className

@@ -104,7 +104,10 @@ export function OrderTmcSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="custom-scrollbar flex-1 space-y-5 overflow-y-auto px-5 py-4">
+        <div
+          className="sheet-scroll-body custom-scrollbar flex-1 space-y-5 overflow-y-auto px-5 py-4"
+          data-sheet-scroll="true"
+        >
           <Alert className="border-rose-500/25 bg-rose-500/10">
             <Sparkles className="text-rose-600" />
             <AlertTitle className="text-rose-900 dark:text-rose-200">

@@ -518,7 +518,7 @@ export function QuickIssueSheet({
         className={cn(
           isDark
             ? opsSheetBodyClass
-            : "min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4 pb-[max(2.5rem,calc(1.25rem+var(--safe-bottom)))] md:px-5"
+            : "sheet-scroll-body min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4 pb-[max(2.5rem,calc(1.25rem+var(--safe-bottom)))] md:px-5"
         )}
         data-vaul-no-drag=""
         data-allow-pan="true"

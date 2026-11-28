@@ -9091,9 +9091,7 @@ export function LevadaCopilotDrawer({
             exit={{ opacity: 0 }}
             className={cn(
               "fixed inset-x-0 top-0 z-[240] bg-black/55 supports-backdrop-filter:backdrop-blur-[2px]",
-              isMobile
-                ? "bottom-[calc(var(--app-bottom-inset)+var(--keyboard-inset,0px))]"
-                : "bottom-0"
+              isMobile ? "bottom-[var(--app-bottom-inset)]" : "bottom-0"
             )}
             onClick={() => onOpenChange(false)}
           />
@@ -9110,14 +9108,16 @@ export function LevadaCopilotDrawer({
                 : { x: "100%", opacity: 0.6 }
             }
             transition={{ type: "spring", stiffness: 380, damping: 36 }}
+            data-keyboard-panel
             className={cn(
               "fixed z-[250] flex flex-col overflow-hidden",
               isMobile
                 ? [
                     "inset-x-0",
-                    "bottom-[calc(var(--app-bottom-inset)+var(--keyboard-inset,0px))]",
-                    "h-[min(85dvh,calc(var(--vv-height,100dvh)-var(--app-bottom-inset)-var(--keyboard-inset,0px)-0.5rem))]",
-                    "max-h-[min(85dvh,calc(var(--vv-height,100dvh)-var(--app-bottom-inset)-var(--keyboard-inset,0px)-0.5rem))]",
+                    // --vvh вже стиснутий під KB; не віднімаємо --kb-height вдруге
+                    "bottom-[var(--app-bottom-inset)]",
+                    "h-[min(85dvh,calc(var(--vvh,100dvh)-var(--app-bottom-inset)-0.5rem))]",
+                    "max-h-[min(85dvh,calc(var(--vvh,100dvh)-var(--app-bottom-inset)-0.5rem))]",
                   ].join(" ")
                 : [
                     "top-[max(0.5rem,env(safe-area-inset-top,0px))]",

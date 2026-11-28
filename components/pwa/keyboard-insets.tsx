@@ -84,18 +84,22 @@ export function KeyboardInsets() {
         baseline = Math.max(window.innerHeight, vvh);
       }
 
+      // classic ≈ 0 при resizes-content (layout уже стиснутий).
+      // fromBaseline — для детекції KB; у bottom-offset кладемо лише classic,
+      // інакше шторка злітає вгору подвійним зсувом.
       const classic = Math.max(0, window.innerHeight - vvh - offsetTop);
       const fromBaseline = Math.max(0, baseline - vvh - offsetTop);
-      const kb = Math.max(classic, fromBaseline);
+      const shrinkRatio =
+        vvh <
+        Math.min(baseline || window.screen.height, window.screen.height) * 0.72;
 
-      // Фокус + помітне стискання видимої висоти (типовий Android PWA).
       const open =
         mobile &&
         focused &&
-        (kb >= KB_OPEN_PX || vvh < Math.min(baseline || window.screen.height, window.screen.height) * 0.72);
+        (fromBaseline >= KB_OPEN_PX || classic >= KB_OPEN_PX || shrinkRatio);
 
       root.style.setProperty("--app-vv-offset-top", `${Math.round(offsetTop)}px`);
-      setVars(vvh, open ? Math.max(kb, KB_OPEN_PX) : kb, open);
+      setVars(vvh, classic, open);
 
       if (window.scrollY !== 0 || window.scrollX !== 0) {
         window.scrollTo(0, 0);

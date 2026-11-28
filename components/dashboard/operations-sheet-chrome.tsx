@@ -436,6 +436,7 @@ export function OperationsSheetHeader({
 
   return (
     <div
+      data-sheet-header
       className={cn(
         "relative shrink-0 overflow-hidden border-b",
         light ? "border-[#E5DFD3]/80" : "border-white/10",
@@ -444,6 +445,7 @@ export function OperationsSheetHeader({
     >
       <div
         aria-hidden
+        data-sheet-chrome-secondary
         className={cn(
           "pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent",
           light ? accentGlowLight[accent] : accentGlow[accent]
@@ -451,6 +453,7 @@ export function OperationsSheetHeader({
       />
       <div
         aria-hidden
+        data-sheet-chrome-secondary
         className={cn(
           "pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full blur-3xl",
           light ? "bg-white/50" : "bg-emerald-500/10"
@@ -460,6 +463,7 @@ export function OperationsSheetHeader({
       {isMobile ? <DrawerHeaderHandle theme="dark" /> : null}
 
       <div
+        data-sheet-header-pad
         className={cn(
           "relative px-4 pb-4 pr-14 md:px-5",
           isMobile ? "pt-0" : "pt-5"
@@ -483,6 +487,7 @@ export function OperationsSheetHeader({
 
         <div className="relative flex items-start gap-3.5">
           <div
+            data-sheet-chrome-icon
             className={cn(
               "flex size-11 shrink-0 items-center justify-center rounded-2xl shadow-lg",
               light ? accentWellLight[accent] : accentWell[accent]

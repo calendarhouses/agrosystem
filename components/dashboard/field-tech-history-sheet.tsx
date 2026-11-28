@@ -400,7 +400,10 @@ export function FieldTechHistorySheet({
           </SheetHeader>
         </div>
 
-        <div className="flex flex-1 flex-col overflow-y-auto px-6 py-5">
+        <div
+          className="sheet-scroll-body flex flex-1 flex-col overflow-y-auto px-6 py-5"
+          data-sheet-scroll="true"
+        >
           <p className="mb-4 text-xs text-zinc-500">
             Дані за сезоном{" "}
             <span className="font-semibold text-zinc-700">{seasonLabel}</span> з

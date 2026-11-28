@@ -59,7 +59,10 @@ export function ActivityCenterSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
+        <div
+          className="sheet-scroll-body flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6"
+          data-sheet-scroll="true"
+        >
           <section>
             <div className="mb-3 flex items-center justify-between">
               <div>

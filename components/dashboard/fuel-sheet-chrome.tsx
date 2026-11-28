@@ -218,6 +218,7 @@ export function FuelSheetHeader({
 
   return (
     <div
+      data-sheet-header
       className={cn(
         "relative shrink-0 overflow-hidden border-b border-[#E5DFD3]/80",
         className
@@ -225,6 +226,7 @@ export function FuelSheetHeader({
     >
       <div
         aria-hidden
+        data-sheet-chrome-secondary
         className={cn(
           "pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent",
           accentGlow[accent]
@@ -232,12 +234,14 @@ export function FuelSheetHeader({
       />
       <div
         aria-hidden
+        data-sheet-chrome-secondary
         className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-white/50 blur-3xl"
       />
 
       {isMobile ? <DrawerHeaderHandle theme="light" /> : null}
 
       <div
+        data-sheet-header-pad
         className={cn(
           "relative px-5 pb-5 pr-14 sm:px-6",
           isMobile ? "pt-0" : "pt-5"
@@ -245,6 +249,7 @@ export function FuelSheetHeader({
       >
         <div className="flex items-start gap-3.5">
           <div
+            data-sheet-chrome-icon
             className={cn(
               "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-lg",
               accentWell[accent]

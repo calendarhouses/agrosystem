@@ -312,7 +312,10 @@ export function PlanInsightSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="custom-scrollbar flex-1 space-y-5 overflow-y-auto px-5 py-4">
+        <div
+          className="sheet-scroll-body custom-scrollbar flex-1 space-y-5 overflow-y-auto px-5 py-4"
+          data-sheet-scroll="true"
+        >
           <Alert
             className={
               isScout
